@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про мене - Chornyu</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .about-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .skill {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        /* Стилі для секції "Мої інтереси" */
+.interest-grid {
+    display: flex;
+    flex-wrap: wrap;        /* дозволяє переносити елементи на новий рядок, якщо не влазять */
+    justify-content: center; /* вирівнює картки по центру */
+    gap: 20px;              /* відстань між картками */
+    margin-top: 20px;
+}
+
+.interest {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    width: 200px;           /* фіксована ширина кожної картки */
+    transition: transform 0.3s ease;
+}
+
+.interest:hover {
+    transform: translateY(-5px); /* ефект при наведенні */
+}
+
+.interest img {
+    width: 100%;            /* картинка займає всю ширину картки */
+    height: 150px;
+    object-fit: cover;      /* картинка обрізається, але зберігає пропорції */
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.interest h3 {
+    font-size: 1rem;
+    color: #2c3e50;
+}
+/* Стилі для hero-секції */
+.hero-about {
+    margin-bottom: 40px;
+}
+
+.hero-about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+/* Стилі для карток з текстом */
+.about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.about-card h2 {
+    text-align: center;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <a href="index.html">Chornyu</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="about.html">Про мене</a></li>
+            <li><a href="services.html">Послуги</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="about-content">
+
+    <div class="hero-about">
+        <h2>Привіт, я Chornyu</h2>
+        <p class="subtitle">
+            Майбутній Full-Stack розробник та ентузіаст сучасних технологій
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h2>Хто я?</h2>
+
+        <p>
+            Я захоплююсь веброзробкою та постійно вивчаю нові технології.
+            Моя мета — стати професійним Full-Stack розробником та створювати
+            корисні цифрові продукти.
+        </p>
+
+        <p>
+            Також мене цікавлять криптовалюти, інвестиції, автомобілі,
+            сучасна електроніка та заробіток в інтернеті.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h2>Мої інтереси</h2>
+
+        <div class="interest-grid">
+
+            <div class="interest">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500">
+                <h3>Веброзробка</h3>
+            </div>
+
+            <div class="interest">
+                <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=500">
+                <h3>Криптовалюти</h3>
+            </div>
+
+            <div class="interest">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500">
+                <h3>Автомобілі</h3>
+            </div>
+
+            <div class="interest">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500">
+                <h3>Технології</h3>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="about-card">
+        <h2>Мої навички</h2>
+
+        <div class="skills">
+            <span class="skill">HTML5</span>
+            <span class="skill">CSS3</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Responsive Design</span>
+            <span class="skill">UI/UX Basics</span>
+            <span class="skill">Git</span>
+        </div>
+    </div>
+
+</div>
+
+
+<footer>
+    <p>© 2026 Chornyu. Всі права захищені.</p>
+</footer>
+
+</body>
+</html>
