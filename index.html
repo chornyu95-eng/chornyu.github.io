@@ -23,12 +23,24 @@
 </header>
 
 <section class="hero">
-   <<div class="hero">
+  <div class="hero">
     <h1>Вітаю! Я - Chornyu</h1>
     <p>Я створюю красиві та сучасні веб-сайти</p>
     <button id="thankYouButton" class="hero-btn">Сказати подяку</button>
-    <!-- НОВИЙ ЕЛЕМЕНТ ДЛЯ ДИНАМІЧНОГО ТЕКСТУ -->
     <p id="greetingMessage" style="margin-top: 20px; font-size: 1.2rem; color: #fff;">👋 Ласкаво просимо!</p>
+    
+    <!-- НОВА ФОРМА -->
+    <div style="margin-top: 30px; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px;">
+        <h3 style="color: white;">Як до вас звертатись?</h3>
+        <input type="text" id="userName" placeholder="Введіть ваше ім'я..." 
+               style="padding: 10px; border-radius: 25px; border: none; width: 250px; margin-right: 10px;">
+        <button id="greetButton" class="hero-btn" style="background: white; color: #764ba2; padding: 10px 20px;">
+            Привітатись
+        </button>
+        <p id="personalGreeting" style="margin-top: 15px; font-size: 1.1rem; color: #fff; font-style: italic;">
+            💬 Введіть ім'я та натисніть кнопку
+        </p>
+    </div>
 </div>
 </section>
 
@@ -58,6 +70,65 @@
     <p>© 2026 Chornyu. Всі права захищені.</p>
 </footer>
 <script>
+    // ===== КОД ДЛЯ КНОПКИ "ПОДЯКУВАТИ" (залишаємо як є) =====
+    const thankYouButton = document.getElementById('thankYouButton');
+    const messageElement = document.getElementById('greetingMessage');
+
+    function updateGreeting() {
+        messageElement.textContent = '❤️ Дякую за візит, друже! Радий бачити тебе на моєму сайті.';
+        messageElement.style.transition = 'all 0.3s ease';
+        messageElement.style.transform = 'scale(1.05)';
+        setTimeout(function() {
+            messageElement.textContent = '👋 Ласкаво просимо!';
+            messageElement.style.transform = 'scale(1)';
+        }, 3000);
+    }
+
+    thankYouButton.addEventListener('click', updateGreeting);
+
+    // ===== НОВИЙ КОД ДЛЯ ФОРМИ З ІМ'ЯМ =====
+    // Знаходимо елементи форми
+    const nameInput = document.getElementById('userName');
+    const greetButton = document.getElementById('greetButton');
+    const personalGreeting = document.getElementById('personalGreeting');
+
+    // Функція, яка вітається з користувачем
+    function greetUser() {
+        // Отримуємо значення з поля вводу
+        let userName = nameInput.value;
+        
+        // Перевіряємо, чи користувач щось ввів
+        if (userName === "") {
+            personalGreeting.innerHTML = "⚠️ Будь ласка, введіть ваше ім'я!";
+            personalGreeting.style.color = "#ffcc00";
+        } else {
+            // Якщо ім'я введено - вітаємось
+            personalGreeting.innerHTML = `🎉 Привіт, ${userName}! Радий познайомитись на моєму сайті! 🎉`;
+            personalGreeting.style.color = "#fff";
+            
+            // Додатково очищаємо поле вводу
+            nameInput.value = "";
+            
+            // Додаємо невелику анімацію
+            personalGreeting.style.transition = 'all 0.3s ease';
+            personalGreeting.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                personalGreeting.style.transform = 'scale(1)';
+            }, 500);
+        }
+    }
+
+    // Підключаємо функцію до кнопки
+    greetButton.addEventListener('click', greetUser);
+    
+    // Додатково: дозволяємо відправляти форму натисканням клавіші Enter
+    nameInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            greetUser();
+        }
+    });
+</script>
+<script>
     // Знаходимо кнопку та елемент для повідомлення
     const button = document.getElementById('thankYouButton');
     const messageElement = document.getElementById('greetingMessage');
@@ -78,6 +149,7 @@
 
     // Підключаємо функцію до кнопки
     button.addEventListener('click', updateGreeting);
+    
 </script>
 
 </body>
