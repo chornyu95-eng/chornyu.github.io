@@ -23,9 +23,14 @@
 </header>
 
 <section class="hero">
+   <div class="hero">
     <h1>Вітаю! Я - Chornyu</h1>
     <p>Я створюю красиві та сучасні веб-сайти</p>
+    <!-- Ось нова кнопка, яку ми додаємо -->
+    <button id="thankYouButton" class="hero-btn">Сказати подяку</button>
+</div>
 </section>
+
 
 <div class="container">
     <h2 class="section-title">Мої послуги</h2>
@@ -51,6 +56,16 @@
 <footer>
     <p>© 2026 Chornyu. Всі права захищені.</p>
 </footer>
+<script>
+    // Знаходимо кнопку на сторінці за її ID
+    const button = document.getElementById('thankYouButton');
+
+    // Додаємо обробник події 'click' (клік миші)
+    button.addEventListener('click', function() {
+        // Показуємо спливаюче вікно з повідомленням
+        alert('Дякую за відвідування мого сайту! Це мій перший JavaScript-код.');
+    });
+</script>
 
 </body>
 </html>
